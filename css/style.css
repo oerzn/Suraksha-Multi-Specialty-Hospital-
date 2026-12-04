@@ -492,3 +492,46 @@ html[lang="hi"] .brand__name { font-family: "Plus Jakarta Sans", system-ui, sans
 }
 .doc__role { margin: .3rem 0 0; font-size: .9rem; font-weight: 600; color: var(--teal-600); line-height: 1.4; }
 .doc__role + .doc__qual { margin-top: .2rem; }
+
+/* ---------- Women's Health Centre (featured) ---------- */
+:root { --rose-600: #B23A5E; --rose-500: #C8476B; --rose-300: #E9A3B6; --rose-100: #FBE9EE; --blush: #FFF6F4; }
+.women { background: linear-gradient(180deg, var(--blush), #FBEEEB); position: relative; overflow: hidden; }
+.women::before { content: ""; position: absolute; width: 620px; height: 620px; border-radius: 50%; right: -180px; top: -220px; background: radial-gradient(circle, rgba(200,71,107,.12), transparent 65%); pointer-events: none; }
+.women::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; left: -160px; bottom: -200px; border: 1px solid rgba(200,71,107,.18); pointer-events: none; }
+.women__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; position: relative; z-index: 1; }
+.women .eyebrow { color: var(--rose-600); }
+.women .eyebrow::before { background: var(--rose-500); }
+.women .h2 em { color: var(--rose-500); }
+.women__sub { font-family: var(--font-hindi); font-size: 1.25rem; color: var(--navy-700); margin: .9rem 0 0; display: inline-flex; align-items: center; gap: .6rem; }
+.women__sub .ic { color: var(--rose-500); width: 20px; height: 20px; }
+.women__lead { font-size: 1.05rem; margin: 1.2rem 0 1.8rem; max-width: 600px; }
+.women__list { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.4rem; margin-bottom: 2.2rem; }
+.women__list li { display: flex; gap: .7rem; align-items: flex-start; font-weight: 500; color: var(--ink); font-size: .96rem; line-height: 1.45; }
+.women__list li span.tick { width: 24px; height: 24px; border-radius: 50%; background: var(--rose-100); color: var(--rose-600); display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+.women__list li span.tick .ic { width: 14px; height: 14px; stroke-width: 2.6; }
+.women__ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.btn--rose { background: linear-gradient(135deg, var(--rose-500), var(--rose-600)); color: #fff; box-shadow: 0 12px 26px -12px rgba(178,58,94,.8); }
+.btn--rose:hover { box-shadow: 0 16px 30px -12px rgba(178,58,94,1); }
+
+.women__card {
+  position: relative; border-radius: var(--radius-lg); padding: 2.4rem 2.2rem 2.2rem; color: rgba(255,255,255,.78); overflow: hidden;
+  background: radial-gradient(500px 300px at 100% 0%, rgba(200,71,107,.35), transparent 60%), linear-gradient(160deg, #142A4F, var(--navy-900));
+  box-shadow: var(--shadow-lg);
+}
+.women__card::after { content: ""; position: absolute; right: -70px; bottom: -70px; width: 220px; height: 220px; border-radius: 50%; border: 30px solid rgba(255,255,255,.04); }
+.women__badge { display: inline-flex; align-items: center; gap: .45rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--rose-300); background: rgba(200,71,107,.16); padding: .35rem .8rem; border-radius: 999px; }
+.women__badge .ic { width: 14px; height: 14px; }
+.women__monogram { width: 92px; height: 92px; border-radius: 50%; margin: 1.6rem 0 1.3rem; display: grid; place-items: center; font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; color: var(--navy-900); background: linear-gradient(145deg, #F7D9C4, var(--gold-400) 55%, #E7B7A5); box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 0 0 7px rgba(217,185,120,.35); }
+.women__name { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: #fff; line-height: 1.15; }
+.women__qual { color: var(--gold-400); font-weight: 600; margin: .45rem 0 .2rem; }
+.women__role { margin: 0; color: #fff; font-weight: 500; }
+.women__hi { font-family: var(--font-hindi); color: var(--rose-300); margin: .35rem 0 0; font-size: 1.05rem; }
+.women__chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 1.8rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12); }
+.women__chips span { font-size: .82rem; padding: .35rem .8rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.85); }
+.women__card .btn { position: relative; z-index: 1; }
+
+@media (max-width: 960px) { .women__grid { grid-template-columns: 1fr; } .women__card { max-width: 520px; } }
+@media (max-width: 560px) { .women__list { grid-template-columns: 1fr; } .women__ctas .btn, .women__card .btn { width: 100%; } }
+
+html[lang="hi"] .women__badge { letter-spacing: 0; text-transform: none; font-size: .85rem; }
+html[lang="hi"] .women__sub { font-family: var(--font-body); }
