@@ -490,3 +490,5 @@ html[lang="hi"] .brand__name { font-family: "Plus Jakarta Sans", system-ui, sans
   .brand { gap: .55rem; }
   .brand img { width: 40px; }
 }
+.doc__role { margin: .3rem 0 0; font-size: .9rem; font-weight: 600; color: var(--teal-600); line-height: 1.4; }
+.doc__role + .doc__qual { margin-top: .2rem; }

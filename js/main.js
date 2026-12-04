@@ -18,10 +18,16 @@ const SITE = {
 /* Doctor cards (shared by the English and Hindi pages).
    Fill in English and Hindi text for each doctor. "photo" is optional,
    e.g. "assets/doctors/dr-sharma.jpg" — initials are shown when empty.
+   "role" (optional) is a speciality line shown under the name.
    "dept" must match a department in the appointment form (English). */
 const DOCTORS = [
+  {
+    name: { en: "Tanu Pandey", hi: "तनु पांडेय" },
+    qual: { en: "MBBS, MS (Obs & Gynae)", hi: "MBBS, MS (स्त्री एवं प्रसूति रोग)" },
+    role: { en: "Laparoscopy & Infertility Specialist", hi: "लेप्रोस्कोपी एवं इनफ़र्टिलिटी (निःसंतानता) विशेषज्ञ" },
+    dept: "Gynaecology", deptLabel: { en: "Gynaecology", hi: "स्त्री रोग" }, photo: "",
+  },
   { name: { en: "Doctor Name", hi: "डॉक्टर का नाम" }, qual: { en: "MBBS, MD — General Medicine", hi: "MBBS, MD — जनरल मेडिसिन" }, dept: "General Medicine", deptLabel: { en: "General Medicine", hi: "जनरल मेडिसिन" }, photo: "" },
-  { name: { en: "Doctor Name", hi: "डॉक्टर का नाम" }, qual: { en: "MBBS, MS — Obstetrics & Gynaecology", hi: "MBBS, MS — स्त्री एवं प्रसूति रोग" }, dept: "Gynaecology", deptLabel: { en: "Gynaecology", hi: "स्त्री रोग" }, photo: "" },
   { name: { en: "Doctor Name", hi: "डॉक्टर का नाम" }, qual: { en: "MBBS, MS — Orthopaedics", hi: "MBBS, MS — हड्डी रोग" }, dept: "Orthopaedics", deptLabel: { en: "Orthopaedics", hi: "हड्डी रोग" }, photo: "" },
   { name: { en: "Doctor Name", hi: "डॉक्टर का नाम" }, qual: { en: "MBBS, MD — Paediatrics", hi: "MBBS, MD — शिशु एवं बाल रोग" }, dept: "Paediatrics", deptLabel: { en: "Paediatrics", hi: "बाल रोग" }, photo: "" },
 ];
@@ -90,6 +96,7 @@ $("#doctorGrid").innerHTML = DOCTORS.map((d) => `
     </div>
     <div class="doc__body">
       <h3>${esc(docName(d))}</h3>
+      ${d.role ? `<p class="doc__role">${esc(d.role[LANG])}</p>` : ""}
       <p class="doc__qual">${esc(d.qual[LANG])}</p>
       <a href="#appointment" class="doc__book" data-dept="${esc(d.dept)}">${T.book} <svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
